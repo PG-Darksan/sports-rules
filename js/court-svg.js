@@ -418,7 +418,7 @@
           getCourtBaseSvg("volleyball") +
           '<path d="M354 176 Q326 95 292 146" fill="none" stroke="#F4C14F" stroke-width="3" stroke-dasharray="6 4"/>' +
           '<circle cx="354" cy="176" r="9" fill="#1D7C4D" stroke="#FFFFFF" stroke-width="2"/>' +
-          '<text x="366" y="200" fill="#FFFFFF" font-size="11.5" font-weight="800">踏み切り(3m線後方)</text>' +
+          '<text x="394" y="202" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">踏み切り(3m線後方)</text>' +
           playerSvg(292, 146, "着地", "#E45225", "#FFFFFF") +
           '<circle class="anim-ball" style="--dx:-36px;--dy:6px" cx="298" cy="116" r="8" fill="#F4C14F" stroke="#182420" stroke-width="1.8"/>' +
           (showProof

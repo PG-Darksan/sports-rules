@@ -625,6 +625,11 @@ a:hover {
 
 .main-content {
   padding-bottom: 48px;
+  scroll-margin-top: 88px;
+}
+
+#visitor-counter-section {
+  scroll-margin-top: 88px;
 }
 
 .view-panel {
