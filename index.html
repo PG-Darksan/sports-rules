@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>スポルル — 遊びながら学ぶスポーツルール・プレイグラウンド</title>
+  <meta
+    name="description"
+    content="サッカー・野球・バスケ・バレー・テニス・ラグビー・バドミントン・卓球・アメフト・柔道・カーリング・ゴルフの全12競技を、審判ジャッジゲーム・インタラクティブ図解コート・ドラッグ実験ラボ・60問クイズで遊びながら楽しく学べるWebサイト。"
+  />
+  <meta property="og:title" content="スポルル — 遊びながら学ぶスポーツルール・プレイグラウンド" />
+  <meta
+    property="og:description"
+    content="あなたが主審になってオフサイドやインフィールドフライを判定！12競技のインタラクティブ図解コート・実験ラボ・60問クイズでスポーツ観戦が10倍楽しくなる学習プレイグラウンド。"
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pg-darksan.github.io/sports-rules/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">本文へスキップ</a>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" id="brand-home-link" aria-label="スポルル トップへ">
+        <img class="brand-mark" src="./favicon.svg" alt="" width="36" height="36" />
+        <span class="brand-copy">
+          <span class="brand-title">スポルル</span>
+          <span class="brand-sub">SPORTS RULE PLAYGROUND</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" role="tablist" aria-label="学習モード切替">
+        <button type="button" class="nav-tab" id="tab-explore" role="tab" data-view="explore" aria-selected="true" aria-controls="view-explore">
+          <span class="nav-tab-icon" aria-hidden="true">🏟️</span>競技図鑑
+        </button>
+        <button type="button" class="nav-tab" id="tab-referee" role="tab" data-view="referee" aria-selected="false" aria-controls="view-referee">
+          <span class="nav-tab-icon" aria-hidden="true">📯</span>審判ジャッジ
+        </button>
+        <button type="button" class="nav-tab" id="tab-quiz" role="tab" data-view="quiz" aria-selected="false" aria-controls="view-quiz">
+          <span class="nav-tab-icon" aria-hidden="true">📝</span>60問クイズ
+        </button>
+        <button type="button" class="nav-tab" id="tab-lab" role="tab" data-view="lab" aria-selected="false" aria-controls="view-lab">
+          <span class="nav-tab-icon" aria-hidden="true">🧪</span>実験ラボ
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="sound-toggle-btn" aria-pressed="true" title="ホイッスル・効果音のオン/オフ">
+          🔊 効果音 ON
+        </button>
+
+        <a class="header-visitor-chip" href="#visitor-counter-section" id="header-visitor-link" title="累計来客数カウンターを見る">
+          <span class="header-visitor-label">来客数</span>
+          <span class="header-visitor-num" id="header-visitor-total">---</span>
+        </a>
+
+        <a
+          class="header-ad-link"
+          id="header-hisator-ad"
+          href="https://hisator-notebook.com/"
+          target="_blank"
+          rel="sponsored noopener noreferrer"
+          title="PR：HisatorNotebook 公式サイトを見る"
+        >
+          <img class="header-ad-logo" src="./assets/hisator-logo.webp" alt="HisatorNotebook" width="22" height="22" decoding="async" />
+          <span class="header-ad-name">HisatorNotebook</span>
+          <span class="pr-tag">広告</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Opening Hero + Live Stadium Scoreboard -->
+  <section class="hero-section" id="top" aria-labelledby="hero-heading">
+    <div class="container hero-grid">
+      <div>
+        <p class="hero-kicker">12 SPORTS · REFEREE SIMULATOR · INTERACTIVE LABS</p>
+        <h1 class="hero-title" id="hero-heading">
+          スポーツのルールを、<br />審判と実験で遊びながらマスターしよう
+        </h1>
+        <p class="hero-lead">
+          オフサイド・インフィールドフライ・デュース・カーリングの得点計算まで。読むだけでなく、主審としてホイッスルを吹き、コート上の選手やストーンを動かしながら全12競技のルールを直感で学べます。
+        </p>
+        <div class="hero-cta-row">
+          <button type="button" class="btn btn-coral" id="hero-start-referee">
+            📯 審判ジャッジで遊ぶ
+          </button>
+          <button type="button" class="btn btn-primary" id="hero-start-lab">
+            🧪 ドラッグ実験ラボを試す
+          </button>
+        </div>
+      </div>
+
+      <!-- Stadium Scoreboard Card (Rank + Progress + Live Visitors) -->
+      <aside class="stadium-board" aria-label="あなたの審判ライセンスとスタジアム来客数">
+        <div class="board-top">
+          <span class="board-title">STADIUM SCOREBOARD</span>
+          <span class="board-live-tag"><span class="live-dot" aria-hidden="true"></span>PLAY READY</span>
+        </div>
+
+        <div class="board-rank-row">
+          <div>
+            <span class="rank-label">現在の審判ライセンス</span>
+            <span class="rank-name" id="hero-rank-name">見習い審判</span>
+          </div>
+          <span class="rank-xp" id="hero-rank-xp">0 XP</span>
+        </div>
+
+        <div class="rank-bar-track" aria-hidden="true">
+          <div class="rank-bar-fill" id="hero-rank-bar"></div>
+        </div>
+
+        <div class="board-stats-grid">
+          <div class="board-stat-cell">
+            <span class="board-stat-val" id="hero-solved-count">0</span>
+            <span class="board-stat-lbl">クリア問題数</span>
+          </div>
+          <div class="board-stat-cell">
+            <span class="board-stat-val" id="hero-mastered-count">0 / 12</span>
+            <span class="board-stat-lbl">習得競技</span>
+          </div>
+          <div class="board-stat-cell">
+            <span class="board-stat-val" id="hero-visitor-total">---</span>
+            <span class="board-stat-lbl">累計来客数</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Main Interactive Arena -->
+  <main class="container main-content" id="main-content">
+
+    <!-- VIEW 1: 競技図鑑 & インタラクティブ・コート -->
+    <section class="view-panel" id="view-explore" role="tabpanel" aria-labelledby="tab-explore">
+      <div id="sports-grid-container">
+        <div class="section-bar">
+          <div>
+            <h2 class="section-heading">全12競技 インタラクティブ・ルール図鑑</h2>
+            <p class="section-sub">気になる競技を選ぶと、ピンをタップして学べるコート図解と3大ルールが開きます。</p>
+          </div>
+          <div class="filter-row" role="group" aria-label="競技カテゴリ絞り込み">
+            <button type="button" class="filter-chip" data-explore-cat="all" aria-pressed="true">すべて (12)</button>
+            <button type="button" class="filter-chip" data-explore-cat="team" aria-pressed="false">球技・チーム</button>
+            <button type="button" class="filter-chip" data-explore-cat="net" aria-pressed="false">ネット競技</button>
+            <button type="button" class="filter-chip" data-explore-cat="combat" aria-pressed="false">格闘・武道</button>
+            <button type="button" class="filter-chip" data-explore-cat="precision" aria-pressed="false">氷上・精密</button>
+          </div>
+        </div>
+
+        <div class="sports-grid" id="sports-grid"></div>
+      </div>
+
+      <div id="sport-detail-container" hidden></div>
+    </section>
+
+    <!-- VIEW 2: 審判ジャッジ・シミュレーション -->
+    <section class="view-panel" id="view-referee" role="tabpanel" aria-labelledby="tab-referee" hidden>
+      <div class="section-bar">
+        <div>
+          <h2 class="section-heading">あなたが主審！審判ジャッジ・シミュレーション</h2>
+          <p class="section-sub">きわどいシーンを瞬時に判定しよう。回答後はVAR風の検証ラインと解説が表示されます。</p>
+        </div>
+        <div class="control-group">
+          <label class="sr-only" for="referee-sport-select">審判ジャッジの出題競技</label>
+          <select class="select-box" id="referee-sport-select">
+            <option value="all">🌐 全競技ミックス（10問）</option>
+          </select>
+          <button type="button" class="btn btn-secondary btn-sm" id="referee-restart-btn">↻ やり直す</button>
+        </div>
+      </div>
+
+      <div class="referee-shell" id="referee-stage"></div>
+    </section>
+
+    <!-- VIEW 3: 60問ルールクイズ & 60秒タイムアタック -->
+    <section class="view-panel" id="view-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+      <div class="section-bar">
+        <div>
+          <h2 class="section-heading">全60問 スポーツルール道場（4択クイズ）</h2>
+          <p class="section-sub">12競技×各5問を収録。じっくり解説を読む練習モードと、60秒タイムアタックを選べます。</p>
+        </div>
+      </div>
+
+      <div class="quiz-controls-bar">
+        <div class="control-group">
+          <label class="sr-only" for="quiz-sport-select">クイズ出題競技</label>
+          <select class="select-box" id="quiz-sport-select">
+            <option value="all">🌐 すべての競技（60問）</option>
+          </select>
+
+          <label class="sr-only" for="quiz-diff-select">難易度</label>
+          <select class="select-box" id="quiz-diff-select">
+            <option value="all">全レベル</option>
+            <option value="beginner">初級のみ</option>
+            <option value="intermediate">中級のみ</option>
+            <option value="advanced">上級のみ</option>
+          </select>
+        </div>
+
+        <div class="control-group" role="group" aria-label="クイズモード切替">
+          <button type="button" class="filter-chip" data-quiz-mode="practice" aria-pressed="true">📖 じっくり練習（10問）</button>
+          <button type="button" class="filter-chip" data-quiz-mode="timeattack" aria-pressed="false">⏱️ 60秒タイムアタック</button>
+        </div>
+      </div>
+
+      <div class="quiz-arena-card" id="quiz-arena-card"></div>
+    </section>
+
+    <!-- VIEW 4: インタラクティブ実験ラボ -->
+    <section class="view-panel" id="view-lab" role="tabpanel" aria-labelledby="tab-lab" hidden>
+      <div class="section-bar">
+        <div>
+          <h2 class="section-heading">触って納得！ルール実験ラボ</h2>
+          <p class="section-sub">文字だけではわかりにくい4大ルールを、ドラッグ＆クリックでリアルタイム体験しよう。</p>
+        </div>
+      </div>
+
+      <div class="lab-tabs" role="tablist" aria-label="実験ラボ切替">
+        <button type="button" class="lab-tab-btn" role="tab" data-lab="soccer" aria-selected="true">⚽ オフサイド実験室</button>
+        <button type="button" class="lab-tab-btn" role="tab" data-lab="curling" aria-selected="false">🥌 カーリング得点ラボ</button>
+        <button type="button" class="lab-tab-btn" role="tab" data-lab="tennis" aria-selected="false">🎾 テニス得点＆デュース</button>
+        <button type="button" class="lab-tab-btn" role="tab" data-lab="baseball" aria-selected="false">⚾ 野球インフィールドフライ</button>
+      </div>
+
+      <div class="lab-stage" id="lab-stage-body"></div>
+    </section>
+
+  </main>
+
+  <!-- Advertisement Banner: HisatorNotebook (hisator-notebook.com) -->
+  <section class="container sponsor-section" aria-label="スポンサー広告 HisatorNotebook">
+    <div class="sponsor-card" id="hisator-ad-banner">
+      <div class="sponsor-logo-box">
+        <img src="./assets/hisator-logo.webp" alt="HisatorNotebook アプリアイコン" width="68" height="68" loading="lazy" decoding="async" />
+      </div>
+
+      <div>
+        <div class="sponsor-head">
+          <span class="sponsor-badge">PR · 広告</span>
+          <span class="sponsor-domain">hisator-notebook.com</span>
+        </div>
+        <h2 class="sponsor-title">HisatorNotebook — マップもノートも動画も 1 つに</h2>
+        <p class="sponsor-desc">
+          マインドマップ・ノート・PDF/Office直接編集・広告なしの動画学習・AI連携（ChatGPT / Gemini / Claude）を統合したオールインワン・ワークスペース。ルール整理や資格勉強のまとめノートにも最適です。
+        </p>
+        <ul class="sponsor-pills">
+          <li>マインドマップ＆全体図</li>
+          <li>4画面分割ワークスペース</li>
+          <li>PDF・Office直接編集</li>
+          <li>3大AI＆CLI統合</li>
+          <li>無料プランあり</li>
+        </ul>
+      </div>
+
+      <div class="sponsor-cta-col">
+        <a
+          class="btn btn-primary"
+          id="hisator-banner-cta"
+          href="https://hisator-notebook.com/"
+          target="_blank"
+          rel="sponsored noopener noreferrer"
+        >
+          公式サイトを見る ↗
+        </a>
+        <span class="sponsor-platform-note">Windows / Android 対応 · 30言語</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stadium Footer & Dedicated Visitor Counter Scoreboard -->
+  <footer class="site-footer" id="visitor-counter-section">
+    <div class="container">
+      <div class="footer-top-grid">
+        <div>
+          <p class="footer-brand-title">スポルル — スポーツルール・プレイグラウンド</p>
+          <p class="footer-note">
+            各種競技ルールは主要国際競技連盟（IFAB・FIBA・FIVB・ITF・World Rugby・BWF・ITTF・IJF・World Curling・R&amp;A・公認野球規則等）の一般的公式ルールをもとに学習向けに構成しています。
+          </p>
+        </div>
+
+        <!-- Dedicated Stadium Visitor Counter -->
+        <div class="visitor-scoreboard" role="region" aria-label="来客数カウンター">
+          <div class="visitor-board-head">
+            <span class="visitor-board-title">🏟️ 来客数カウンター（VISITOR COUNTER）</span>
+            <span class="visitor-status-pill" id="visitor-status-pill">計測中...</span>
+          </div>
+          <div class="visitor-counters-row">
+            <div class="visitor-metric">
+              <span class="visitor-digits" id="footer-visitor-total">---</span>
+              <span class="visitor-unit">累計来客数</span>
+            </div>
+            <div class="visitor-metric">
+              <span class="visitor-digits" id="footer-visitor-today">---</span>
+              <span class="visitor-unit">本日 (JST)</span>
+            </div>
+            <div class="visitor-metric">
+              <span class="visitor-digits" id="footer-visitor-personal">1</span>
+              <span class="visitor-unit">あなたの訪問</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom-row">
+        <span>© 2026 スポルル / PG-Darksan</span>
+        <div class="footer-links">
+          <a href="https://hisator-notebook.com/" target="_blank" rel="sponsored noopener noreferrer">HisatorNotebook（広告）</a>
+          <a href="https://pg-darksan.github.io/" target="_blank" rel="noopener noreferrer">Darksan アプリ一覧</a>
+          <a href="https://github.com/PG-Darksan/sports-rules" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script defer src="./js/sound.js"></script>
+  <script defer src="./js/visitor-counter.js"></script>
+  <script defer src="./js/data-sports.js"></script>
+  <script defer src="./js/data-scenarios.js"></script>
+  <script defer src="./js/data-quizzes.js"></script>
+  <script defer src="./js/court-svg.js"></script>
+  <script defer src="./js/lab-simulators.js"></script>
+  <script defer src="./js/app.js"></script>
+</body>
+</html>
