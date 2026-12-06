@@ -45,13 +45,13 @@
 
       let reason = "";
       if (inOwnHalf) {
-        reason = "FW#9 が自陣（ハーフウェイラインより左）にいるため、相手DFの位置に関係なくオンサイドです！";
+        reason = "FW#9 が自陣（ハーフウェイラインより左）にいるため、相手DFの位置に関係なくオンサイド";
       } else if (behindBall) {
-        reason = "FW#9 がパスを出すボール（#10）より後ろにいるため、DFより前に出ていてもオンサイドです！";
+        reason = "FW#9 がパスを出すボール（#10）より後ろにいるため、DFより前に出ていてもオンサイド";
       } else if (behindSecondLast) {
-        reason = "FW#9 が「相手の後ろから2人目（GKとDFのうち後ろから2人目）」より手前にいるためオンサイドです！";
+        reason = "FW#9 が「相手の後ろから2人目（GKとDFのうち後ろから2人目）」より手前にいるためオンサイド";
       } else {
-        reason = "パス瞬間にFW#9が「相手陣内」「ボールより前」「相手後ろから2人目よりゴール側」の3条件すべてに該当 → オフサイド！";
+        reason = "パス瞬間にFW#9が「相手陣内」「ボールより前」「相手後ろから2人目よりゴール側」の3条件すべてに該当 → オフサイド";
       }
 
       return {
@@ -66,7 +66,7 @@
       const res = evaluate();
       const baseSvg = global.SportRules.svg.getCourtBaseSvg("soccer");
       const badgeClass = res.isOffside ? "foul" : "safe";
-      const badgeText = res.isOffside ? "🚩 オフサイド！（反則）" : "✅ オンサイド！（プレー続行）";
+      const badgeText = res.isOffside ? "🚩 オフサイド（反則）" : "✅ オンサイド（プレー続行）";
 
       container.innerHTML =
         '<div class="lab-layout">' +
@@ -86,16 +86,16 @@
                 renderDragToken("fw", state.fw, "9", res.isOffside ? "#E45225" : "#1D7C4D", "#FFFFFF") +
               '</svg>' +
             '</div>' +
-            '<p class="section-sub" style="margin-top:10px;">選手アイコン（白#10・緑/赤#9・赤DF・青GK）をドラッグして自由に動かしてみよう！</p>' +
+            '<p class="section-sub" style="margin-top:10px;">選手アイコン（白#10・緑/赤#9・赤DF・青GK）をドラッグして動かせる</p>' +
           '</div>' +
           '<div class="lab-status-box">' +
             '<div class="verdict-pill ' + badgeClass + '">' + badgeText + '</div>' +
             '<p style="margin:0 0 14px; font-size:0.92rem; color:var(--ink-primary);">' + res.reason + '</p>' +
-            '<p style="margin:0 0 8px; font-size:0.8rem; font-weight:800; color:var(--ink-muted);">よくあるケースをワンクリック再現：</p>' +
+            '<p style="margin:0 0 8px; font-size:0.8rem; font-weight:800; color:var(--ink-muted);">ワンクリックで再現</p>' +
             '<div style="display:flex; flex-direction:column; gap:7px;">' +
               '<button type="button" class="btn btn-secondary btn-sm" data-preset="classic">典型的なオフサイド</button>' +
-              '<button type="button" class="btn btn-secondary btn-sm" data-preset="ownhalf">自陣からスタート（セーフ！）</button>' +
-              '<button type="button" class="btn btn-secondary btn-sm" data-preset="behindball">ボールより後ろの横パス（セーフ！）</button>' +
+              '<button type="button" class="btn btn-secondary btn-sm" data-preset="ownhalf">自陣からスタート（セーフ）</button>' +
+              '<button type="button" class="btn btn-secondary btn-sm" data-preset="behindball">ボールより後ろの横パス（セーフ）</button>' +
               '<button type="button" class="btn btn-secondary btn-sm" data-preset="gkout">GKが飛び出したレアケース</button>' +
             '</div>' +
           '</div>' +
@@ -214,7 +214,7 @@
           points: 0,
           opponentCutoff: null,
           scoringIds: new Set(),
-          summary: "ハウス内に掛かっているストーンがないため「0-0（ブランクエンド）」です。後攻チームが次のエンドもハンマーを維持します。"
+          summary: "ハウス内に掛かっているストーンがないため「0-0（ブランクエンド）」。後攻チームが次のエンドもハンマーを維持"
         };
       }
 
@@ -237,8 +237,8 @@
       const oppJa = winner === "red" ? "黄" : "赤";
       const summary =
         opponentCutoff !== null
-          ? "ボタンに最も近いのは" + teamJa + "！" + oppJa + "の最接近ストーン（破線リング）より内側に" + teamJa + "のストーンが" + points + "個あるため、" + teamJa + "に " + points + "点が入ります。"
-          : "ハウス内にあるのは" + teamJa + "のストーンのみ！合計 " + points + "点が入ります。";
+          ? "ボタンに最も近いのは" + teamJa + "。" + oppJa + "の最接近ストーン（破線リング）より内側に" + teamJa + "のストーンが" + points + "個あるため、" + teamJa + "に " + points + "点"
+          : "ハウス内にあるのは" + teamJa + "のストーンのみ。合計 " + points + "点";
 
       return {
         winner: winner,
@@ -287,7 +287,7 @@
                 stonesSvg +
               '</svg>' +
             '</div>' +
-            '<p class="section-sub" style="margin-top:10px;">赤・黄ストーンを自由にドラッグして、ボタンからの距離と得点の変化を確かめよう！（外の青い縁に1mmでも触れればハウス内判定）</p>' +
+            '<p class="section-sub" style="margin-top:10px;">赤・黄ストーンをドラッグして、ボタンからの距離と得点の変化を確認（外の青い縁に1mmでも触れればハウス内判定）</p>' +
           '</div>' +
           '<div class="lab-status-box">' +
             '<div class="verdict-pill ' + pillClass + '">' + pillText + '</div>' +
@@ -360,7 +360,7 @@
       setsA: 0,
       setsB: 0,
       isTieBreak: false,
-      log: "「選手Aがポイント」または「選手Bがポイント」を押して、独特のカウント変化を体験しよう！"
+      log: "「選手Aがポイント」「選手Bがポイント」を押してカウントの変化を確認"
     };
 
     function formatPoint(a, b, isA) {
@@ -385,7 +385,7 @@
         if ((state.ptsA >= 7 || state.ptsB >= 7) && diff >= 2) {
           if (state.ptsA > state.ptsB) state.setsA += 1;
           else state.setsB += 1;
-          state.log = "🏆 タイブレーク決着！" + name + "が2点差をつけて7ポイント先取し、このセットを獲得しました！";
+          state.log = "🏆 タイブレーク決着。" + name + "が2点差をつけて7ポイント先取し、セット獲得";
           state.gamesA = 0;
           state.gamesB = 0;
           state.ptsA = 0;
@@ -393,7 +393,7 @@
           state.isTieBreak = false;
           if (global.SportRules.sound) global.SportRules.sound.playFanfare();
         } else {
-          state.log = "タイブレーク進行中（" + state.ptsA + " - " + state.ptsB + "）：2点差をつけて7ポイント先取でセット獲得です！";
+          state.log = "タイブレーク進行中（" + state.ptsA + " - " + state.ptsB + "）：2点差をつけて7ポイント先取でセット獲得";
         }
         render();
         return;
@@ -412,28 +412,28 @@
         if ((state.gamesA >= 6 || state.gamesB >= 6) && gDiff >= 2) {
           if (state.gamesA > state.gamesB) state.setsA += 1;
           else state.setsB += 1;
-          state.log = "🏆 ゲーム＆セット！" + name + "が2ゲーム差をつけてセットを獲得しました！";
+          state.log = "🏆 ゲーム＆セット。" + name + "が2ゲーム差をつけてセット獲得";
           state.gamesA = 0;
           state.gamesB = 0;
           if (global.SportRules.sound) global.SportRules.sound.playFanfare();
         } else if (state.gamesA === 6 && state.gamesB === 6) {
           state.isTieBreak = true;
-          state.log = "🔥 ゲームカウント 6-6！ここから「7ポイント先取のタイブレーク」に突入します！";
+          state.log = "🔥 ゲームカウント 6-6。「7ポイント先取のタイブレーク」に突入";
           if (global.SportRules.sound) global.SportRules.sound.playWhistle();
         } else {
-          state.log = "✅ ゲーム " + name + "！現在のゲームカウントは " + state.gamesA + " - " + state.gamesB + " です。";
+          state.log = "✅ ゲーム " + name + "。ゲームカウント " + state.gamesA + " - " + state.gamesB;
         }
       } else if (state.ptsA >= 3 && state.ptsB >= 3) {
         if (state.ptsA === state.ptsB) {
-          state.log = "⚡ デュース（Deuce）！ここから2ポイント連続で取った方がゲームを獲得します。";
+          state.log = "⚡ デュース（Deuce）。2ポイント連続で取った方がゲーム獲得";
         } else {
           const leader = state.ptsA > state.ptsB ? "選手A" : "選手B";
-          state.log = "🎯 アドバンテージ " + leader + "（AD）！次の1ポイントを取ればゲーム獲得、落とせば再びデュース！";
+          state.log = "🎯 アドバンテージ " + leader + "（AD）。次の1ポイントでゲーム獲得、落とせば再びデュース";
         }
       } else {
         const callA = state.ptsA === 0 ? "ラブ(0)" : POINT_LABELS[state.ptsA];
         const callB = state.ptsB === 0 ? "ラブ(0)" : POINT_LABELS[state.ptsB];
-        state.log = name + "がポイント！コールは「" + callA + " - " + callB + "」（0→15→30→40の順で増えます）。";
+        state.log = name + "がポイント。コールは「" + callA + " - " + callB + "」（0→15→30→40の順）";
       }
       render();
     }
@@ -484,7 +484,7 @@
           '<div class="lab-status-box">' +
             '<div class="verdict-pill info">実況＆ルール解説</div>' +
             '<p style="margin:0 0 12px; font-size:0.94rem; font-weight:700;">' + state.log + '</p>' +
-            '<p style="margin:0; font-size:0.84rem; color:var(--ink-secondary);">豆知識：時計の文字盤（15分・30分・45分・60分）が由来という説があり、45だけ発音が長いので「40」に略されたと言われています。</p>' +
+            '<p style="margin:0; font-size:0.84rem; color:var(--ink-secondary);">豆知識：時計の文字盤（15分・30分・45分・60分）が由来という説があり、45だけ発音が長いので「40」に略されたという</p>' +
           '</div>' +
         '</div>';
 
@@ -494,7 +494,7 @@
         state.isTieBreak = false;
         state.ptsA = 3;
         state.ptsB = 3;
-        state.log = "⚡ 40-40 デュースにセット！どちらかが2ポイント連続で取るまで終わりません。";
+        state.log = "⚡ 40-40 デュースにセット。どちらかが2ポイント連続で取るまで終わらない";
         render();
       });
       container.querySelector("#ten-preset-tb").addEventListener("click", function () {
@@ -503,7 +503,7 @@
         state.gamesB = 6;
         state.ptsA = 5;
         state.ptsB = 5;
-        state.log = "🔥 6-6 タイブレーク（5-5）にセット！2点差をつけて7ポイント先取した側がセット獲得です。";
+        state.log = "🔥 6-6 タイブレーク（5-5）にセット。2点差をつけて7ポイント先取した側がセット獲得";
         render();
       });
       container.querySelector("#ten-reset").addEventListener("click", function () {
@@ -511,7 +511,7 @@
         state.gamesA = 0; state.gamesB = 0;
         state.ptsA = 0; state.ptsB = 0;
         state.isTieBreak = false;
-        state.log = "0-0（ラブオール）からリセットしました！";
+        state.log = "0-0（ラブオール）にリセット";
         render();
       });
     }
@@ -580,12 +580,12 @@
           '<div class="lab-status-box">' +
             '<div style="margin-bottom:14px;">' +
               '<div class="verdict-pill ' + (res.infieldFly ? "foul" : "safe") + '">' +
-                (res.infieldFly ? "⚡ インフィールドフライ適用あり！" : "○ インフィールドフライ適用なし") +
+                (res.infieldFly ? "⚡ インフィールドフライ適用あり" : "○ インフィールドフライ適用なし") +
               '</div>' +
               '<p style="margin:0; font-size:0.86rem; color:var(--ink-secondary);">' +
                 (res.infieldFly
-                  ? "2アウト未満かつ1・2塁が埋まっているため、平凡な内野フライで即打者アウトになります。"
-                  : "条件（0死または1死＋1・2塁埋まり）を満たしていないため、通常のフライとして処理されます。") +
+                  ? "2アウト未満かつ1・2塁が埋まっているため、平凡な内野フライで即打者アウト"
+                  : "条件（0死または1死＋1・2塁埋まり）を満たさないため、通常のフライとして処理") +
               '</p>' +
             '</div>' +
             '<div style="margin-bottom:14px; padding-top:12px; border-top:1px solid var(--border-subtle);">' +
@@ -596,8 +596,8 @@
               '<strong style="display:block; font-size:0.88rem; margin-bottom:4px;">⚾ 第3ストライク落球時の「振り逃げ」</strong>' +
               '<p style="margin:0; font-size:0.88rem; color:var(--ink-secondary);">' +
                 (res.droppedThirdStrike
-                  ? "✅ 成立します！（" + (state.outs === 2 ? "2アウトのため1塁に走者がいてもOK" : "1塁が空いているためOK") + "）"
-                  : "❌ 成立しません（2アウト未満かつ1塁に走者がいるため、落球しても打者アウト）") +
+                  ? "✅ 成立（" + (state.outs === 2 ? "2アウトのため1塁に走者がいてもOK" : "1塁が空いているためOK") + "）"
+                  : "❌ 不成立（2アウト未満かつ1塁に走者がいるため、落球しても打者アウト）") +
               '</p>' +
             '</div>' +
           '</div>' +

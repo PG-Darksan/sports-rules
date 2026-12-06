@@ -153,7 +153,7 @@
     const nextRank = getCurrentRank(progress.xp).name;
     if (nextRank !== prevRank) {
       if (SR.sound) SR.sound.playFanfare();
-      showToast("🎖️ ランクアップ！「" + nextRank + "」に昇格しました！");
+      showToast("🎖️ ランクアップ！「" + nextRank + "」に昇格");
     } else if (reasonText) {
       showToast(reasonText + " (+" + amount + " XP)");
     }
@@ -473,10 +473,10 @@
       const trophy = pct === 100 ? "🏆" : pct >= 70 ? "🎖️" : "📯";
       const comment =
         pct === 100
-          ? "パーフェクト判定！国際大会の主審レベルです！"
+          ? "パーフェクト。国際大会の主審レベル"
           : pct >= 70
-            ? "素晴らしい判定力！試合の流れをしっかり見切れています。"
-            : "ナイスチャレンジ！VAR解説をヒントにもう1ラウンド挑戦してみよう。";
+            ? "高い判定力。試合の流れを見切れている"
+            : "VAR解説を参考にもう1ラウンド";
 
       shell.innerHTML =
         '<div class="result-summary">' +
@@ -531,7 +531,7 @@
       feedbackHtml =
         '<div class="feedback-card ' + (isRight ? "is-correct" : "is-wrong") + '">' +
           '<div class="feedback-head">' +
-            '<span class="feedback-verdict">' + (isRight ? "📯 ナイスジャッジ！正解！" : "⚠️ 判定ミス… 正解を確認しよう") + '</span>' +
+            '<span class="feedback-verdict">' + (isRight ? "📯 正解" : "⚠️ 判定ミス… 正解を確認しよう") + '</span>' +
             '<span style="font-family:var(--font-mono); font-size:0.8rem; font-weight:700;">' + (isRight ? "+20 XP" : "+5 XP") + '</span>' +
           '</div>' +
           '<p class="feedback-text">' + escapeHtml(sc.explanation) + '</p>' +
@@ -705,7 +705,7 @@
         '<div class="result-summary">' +
           '<div class="result-trophy">🏅</div>' +
           '<h3 style="margin:0 0 6px; font-size:1.35rem; font-weight:900;">' +
-            (appState.quizMode === "timeattack" ? "60秒タイムアタック終了！" : "ルールクイズ結果発表") +
+            (appState.quizMode === "timeattack" ? "60秒タイムアタック終了" : "ルールクイズ結果発表") +
           '</h3>' +
           '<div class="result-score-big">' + appState.quizScore.toLocaleString("ja-JP") + ' pt</div>' +
           '<p class="result-sub">' + appState.quizCorrect + ' 問正解（挑戦 ' + Math.max(answeredCount, appState.quizCorrect) + ' 問）' + bestLine + '</p>' +
@@ -752,7 +752,7 @@
       feedbackHtml =
         '<div class="feedback-card ' + (isRight ? "is-correct" : "is-wrong") + '">' +
           '<div class="feedback-head">' +
-            '<span class="feedback-verdict">' + (isRight ? "✅ 正解！" : "❌ 惜しい！") + '</span>' +
+            '<span class="feedback-verdict">' + (isRight ? "✅ 正解！" : "❌ 不正解") + '</span>' +
             '<span style="font-family:var(--font-mono); font-size:0.8rem; font-weight:700;">' + (isRight ? "+15 XP" : "+3 XP") + '</span>' +
           '</div>' +
           '<p class="feedback-text">' + escapeHtml(q.explanation) + '</p>' +
